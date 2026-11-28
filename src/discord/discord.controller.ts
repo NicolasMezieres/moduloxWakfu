@@ -15,11 +15,6 @@ import { UpdateDiscordDto } from './dto/update-discord.dto';
 export class DiscordController {
   constructor(private readonly discordService: DiscordService) {}
 
-  @Post()
-  create(@Body() createDiscordDto: CreateDiscordDto) {
-    return this.discordService.create(createDiscordDto);
-  }
-
   @Get()
   findAll() {
     return this.discordService.findAll();
