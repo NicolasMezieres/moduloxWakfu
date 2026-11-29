@@ -1,7 +1,8 @@
 import { Injectable, Logger } from '@nestjs/common';
+import { Cron } from '@nestjs/schedule';
 import { Context, On, Once, type ContextOf } from 'necord';
 import { getModuloxDuJour } from '../utils/function';
-import { ChannelManager, Message } from 'discord.js';
+import { ChannelManager } from 'discord.js';
 
 @Injectable()
 export class BotService {
@@ -17,8 +18,8 @@ export class BotService {
   public onWarn(@Context() [message]: ContextOf<'warn'>) {
     this.logger.warn(message);
   }
-
-  async moduloxDaily(): Promise<Message<false> | Message<true> | undefined> {
+  @Cron('*/5 * * * *')
+  async moduloxDaily() {
     const channel = await this.channels.client.channels.fetch(
       process.env.DISCORD_CHANEL_ID as string,
     );
